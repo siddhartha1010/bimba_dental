@@ -15,8 +15,16 @@ export const site = {
   description:
     "Bimba Dental Studio is a modern dental clinic in Babachowk, Mulpani, Kathmandu, offering check-ups, root canal treatment, braces, implants, teeth whitening and children's dentistry for the whole family.",
 
-  /** Production URL, no trailing slash. Set NEXT_PUBLIC_SITE_URL when deploying. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://bimbadental.com.np").replace(/\/$/, ""),
+  /**
+   * Production URL, no trailing slash. Set NEXT_PUBLIC_SITE_URL once the clinic has
+   * its own domain; until then Vercel's production domain is used automatically.
+   */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://bimbadental.com.np")
+  ).replace(/\/$/, ""),
 
   phone: "[PHONE]", // e.g. "+977 98XXXXXXXX"
   whatsapp: "[PHONE]", // digits with country code, e.g. "97798XXXXXXXX"
